@@ -10,6 +10,10 @@ export interface Network {
   chain: Chain;
   /** Your Checkout on this network, if you deployed one. */
   checkout?: Address;
+  /** Your AgenBayar AgentWallet on this network, if you deployed one. */
+  agentWallet?: Address;
+  /** The UsageRegistry deployed by that AgentWallet (read from chain if unset). */
+  registry?: Address;
   /** Only scan events from this block onward on the Activity page. */
   deployBlock?: bigint;
   /** Explorer links only make sense on the real testnet. */
@@ -26,6 +30,8 @@ const all: Record<NetworkKey, Network> = {
     label: "Aevum testnet",
     chain: aevumTestnet,
     checkout: address(process.env.NEXT_PUBLIC_CHECKOUT_AEVUM),
+    agentWallet: address(process.env.NEXT_PUBLIC_AGENT_WALLET_AEVUM),
+    registry: address(process.env.NEXT_PUBLIC_REGISTRY_AEVUM),
     deployBlock: block(process.env.NEXT_PUBLIC_DEPLOY_BLOCK_AEVUM),
     hasExplorer: true,
   },
@@ -34,6 +40,8 @@ const all: Record<NetworkKey, Network> = {
     label: "Local fork",
     chain: aevumFork,
     checkout: address(process.env.NEXT_PUBLIC_CHECKOUT_FORK),
+    agentWallet: address(process.env.NEXT_PUBLIC_AGENT_WALLET_FORK),
+    registry: address(process.env.NEXT_PUBLIC_REGISTRY_FORK),
     deployBlock: block(process.env.NEXT_PUBLIC_DEPLOY_BLOCK_FORK),
     hasExplorer: false,
   },
@@ -42,6 +50,8 @@ const all: Record<NetworkKey, Network> = {
     label: "Local anvil",
     chain: localAnvil,
     checkout: address(process.env.NEXT_PUBLIC_CHECKOUT_LOCAL),
+    agentWallet: address(process.env.NEXT_PUBLIC_AGENT_WALLET_LOCAL),
+    registry: address(process.env.NEXT_PUBLIC_REGISTRY_LOCAL),
     deployBlock: undefined,
     hasExplorer: false,
   },

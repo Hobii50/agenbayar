@@ -2,6 +2,7 @@
 
 import { links, TUSD8_ADDRESS, erc20Abi } from "@aevum-kit/aevum";
 import { formatEther, formatUnits } from "viem";
+import Link from "next/link";
 import { useAccount, useBalance, useBytecode, useReadContract, useWatchAsset } from "wagmi";
 import { CheckIcon, CrossIcon, WarnIcon } from "@/components/Icons";
 import { useToken } from "@/components/useToken";
@@ -102,9 +103,13 @@ export default function SetupPage() {
     <main className="shell">
       <section className="page-head">
         <div>
-          <p className="eyebrow">Step 0 · Before you build</p>
+          <p className="eyebrow">AgenBayar · Aevum Builder Challenge #1</p>
           <h1>Is your setup ready for Aevum?</h1>
-          <p className="lede">We check your wallet, network, balances and contract, and tell you exactly what to fix.</p>
+          <p className="lede">
+            We check your wallet, network, balances and contract, and tell you exactly what to fix. Then open{" "}
+            <Link href="/agents">Agent wallet</Link> to give an AI agent a bounded wallet — scoped key, per-task cap, daily limit, one-click
+            revoke — and let it pay per task in tUSD8.
+          </p>
         </div>
         <div className="score" aria-live="polite">
           <span className="score-num">

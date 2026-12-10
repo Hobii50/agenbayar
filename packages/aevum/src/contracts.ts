@@ -40,3 +40,47 @@ export const checkoutAbi = parseAbi([
   "error ZeroAmount()",
   "error ZeroAddress()",
 ]);
+
+/** ABI of contracts/src/AgentWallet.sol (AgenBayar). */
+export const agentWalletAbi = parseAbi([
+  "function token() view returns (address)",
+  "function registry() view returns (address)",
+  "function createGrant(address spender, address payee, uint256 maxPerTask, uint256 dailyLimit, uint256 expiry) returns (bytes32)",
+  "function revokeGrant(bytes32 grantId)",
+  "function deposit(uint256 amount)",
+  "function withdraw(uint256 amount, address to)",
+  "function creditOf(address funder) view returns (uint256)",
+  "function spend(bytes32 grantId, bytes32 taskId, uint256 amount)",
+  "function spendWithAuthorization(bytes32 grantId, bytes32 taskId, address payee, uint256 amount, uint256 validBefore, uint8 v, bytes32 r, bytes32 s)",
+  "function spendAuthorizationNonce(bytes32 grantId, bytes32 taskId) view returns (bytes32)",
+  "function currentPeriod() view returns (uint256)",
+  "function spentToday(bytes32 grantId) view returns (uint256)",
+  "function isTaskUsed(bytes32 grantId, bytes32 taskId) view returns (bool)",
+  "function grant(bytes32 grantId) view returns ((address owner, address spender, address payee, uint256 maxPerTask, uint256 dailyLimit, uint256 expiry, bool revoked, uint64 createdAt))",
+  "event GrantCreated(bytes32 indexed grantId, address indexed owner, address indexed spender, address payee, uint256 maxPerTask, uint256 dailyLimit, uint256 expiry)",
+  "event GrantRevoked(bytes32 indexed grantId, address indexed owner)",
+  "event Deposited(address indexed owner, uint256 amount)",
+  "event Withdrawn(address indexed owner, address indexed to, uint256 amount)",
+  "event Spent(bytes32 indexed grantId, bytes32 indexed taskId, address indexed spender, address payee, uint256 amount)",
+  "error GrantNotFound()",
+  "error NotOwner()",
+  "error NotSpender()",
+  "error GrantIsRevoked()",
+  "error GrantExpired()",
+  "error OverPerTaskCap(uint256 amount, uint256 maxPerTask)",
+  "error OverDailyLimit(uint256 attempted, uint256 dailyLimit)",
+  "error TaskAlreadyUsed(bytes32 grantId, bytes32 taskId)",
+  "error AuthorizationExpired(uint256 validBefore)",
+  "error InvalidSignature()",
+  "error InsufficientBalance(uint256 balance, uint256 amount)",
+]);
+
+/** ABI of contracts/src/UsageRegistry.sol. */
+export const usageRegistryAbi = parseAbi([
+  "function wallet() view returns (address)",
+  "function usageCount(bytes32 grantId) view returns (uint256)",
+  "function usageAt(bytes32 grantId, uint256 index) view returns ((bytes32 grantId, bytes32 taskId, address spender, address payee, uint256 amount, uint256 period, uint64 recordedAt))",
+  "function totalSpent(bytes32 grantId) view returns (uint256)",
+  "function spentInPeriod(bytes32 grantId, uint256 period) view returns (uint256)",
+  "event UsageRecorded(bytes32 indexed grantId, bytes32 indexed taskId, address indexed spender, address payee, uint256 amount, uint256 period)",
+]);
